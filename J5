@@ -1,0 +1,101 @@
+local UIS = game:GetService("UserInputService")
+local player = game:GetService("Players").LocalPlayer
+local pgui = player:WaitForChild("PlayerGui")
+
+-- Cleanup old UI
+if pgui:FindFirstChild("J5_Bloxstrap") then pgui.J5_Bloxstrap:Destroy() end
+
+local sg = Instance.new("ScreenGui", pgui)
+sg.Name = "J5_Bloxstrap"
+sg.ResetOnSpawn = false
+
+-- Font List
+local fonts = {
+    {Name = "Default", Font = Enum.Font.SourceSans},
+    {Name = "Modern", Font = Enum.Font.GothamMedium},
+    {Name = "Bold / Bloxstrap", Font = Enum.Font.GothamBold},
+    {Name = "Sci-Fi", Font = Enum.Font.Arcade},
+    {Name = "Cartoon", Font = Enum.Font.LuckiestGuy},
+    {Name = "Fancy", Font = Enum.Font.Garamond},
+    {Name = "Code", Font = Enum.Font.RobotoMono},
+    {Name = "Legacy", Font = Enum.Font.Legacy}
+}
+
+-- Main Window
+local main = Instance.new("Frame", sg)
+main.Size = UDim2.new(0, 300, 0, 400)
+main.Position = UDim2.new(0.5, -150, 0.5, -200)
+main.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+main.Visible = true
+Instance.new("UICorner", main)
+
+-- Title
+local title = Instance.new("TextLabel", main)
+title.Size = UDim2.new(1, 0, 0, 45)
+title.Text = "J5👑 BLOXSTRAP FONTS"
+title.TextColor3 = Color3.new(1, 1, 1)
+title.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+title.Font = Enum.Font.GothamBold
+title.TextSize = 16
+Instance.new("UICorner", title)
+
+-- Scrolling Container
+local scroll = Instance.new("ScrollingFrame", main)
+scroll.Size = UDim2.new(1, -20, 1, -70)
+scroll.Position = UDim2.new(0, 10, 0, 55)
+scroll.BackgroundTransparency = 1
+scroll.CanvasSize = UDim2.new(0, 0, 0, #fonts * 45)
+scroll.ScrollBarThickness = 2
+
+local layout = Instance.new("UIListLayout", scroll)
+layout.Padding = UDim.new(0, 5)
+
+-- Function to Apply Font to ALL UI in Game
+local function applyGlobalFont(newFont)
+    for _, desc in pairs(game:GetDescendants()) do
+        if desc:IsA("TextLabel") or desc:IsA("TextButton") or desc:IsA("TextBox") then
+            desc.Font = newFont
+        end
+    end
+end
+
+-- Create Buttons Automatically
+for _, data in pairs(fonts) do
+    local b = Instance.new("TextButton", scroll)
+    b.Size = UDim2.new(1, 0, 0, 40)
+    b.Text = data.Name
+    b.Font = data.Font
+    b.TextSize = 15
+    b.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+    b.TextColor3 = Color3.new(1, 1, 1)
+    Instance.new("UICorner", b)
+    
+    b.MouseButton1Click:Connect(function()
+        applyGlobalFont(data.Font)
+        title.Text = "Applied: " .. data.Name
+        task.wait(1)
+        title.Text = "J5👑 BLOXSTRAP FONTS"
+    end)
+end
+
+-- Mobile/PC Toggle Button (Changed to BLOXSTRAP)
+local toggle = Instance.new("TextButton", sg)
+toggle.Size = UDim2.new(0, 120, 0, 40) -- Made wider to fit the text
+toggle.Position = UDim2.new(0, 10, 0.5, -20)
+toggle.Text = "BLOXSTRAP"
+toggle.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
+toggle.TextColor3 = Color3.new(1, 1, 1)
+toggle.Font = Enum.Font.GothamBold
+toggle.TextSize = 14
+Instance.new("UICorner", toggle)
+
+toggle.MouseButton1Click:Connect(function()
+    main.Visible = not main.Visible
+end)
+
+-- Keyboard Shortcut (PC)
+UIS.InputBegan:Connect(function(input, g)
+    if not g and input.KeyCode == Enum.KeyCode.RightShift then
+        main.Visible = not main.Visible
+    end
+end)
